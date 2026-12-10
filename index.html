@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bapatla &#8644; Chengannur</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="header">
+        <div class="brand">
+            <div class="logo">🚆</div>
+            <div>
+                <h1>Railway Journey</h1>
+                <p>Passenger & Food Management Dashboard</p>
+            </div>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">
+            ☀️ Light Mode
+        </button>
+    </header>
+
+    <!-- Journey Details -->
+
+    <section class="journey-card">
+
+        <div class="journey-header">
+            <span class="train-number">TRAIN NO. 07180</span>
+            <span>📅 12th December</span>
+        </div>
+
+        <div class="journey-route">
+
+            <div class="station">
+                <h2>Bapatla</h2>
+                <p>BPP • Departure</p>
+            </div>
+
+            <div class="route-line">
+                <span>🚆</span>
+                <div class="track"></div>
+            </div>
+
+            <div class="station destination">
+                <h2>Chengannur</h2>
+                <p>CNGR • Arrival</p>
+            </div>
+
+        </div>
+
+        <div class="journey-footer">
+            <span>Passenger Journey Details</span>
+
+            <a href="https://www.irctc.co.in/eticket/enquiry/pnr-enquiry"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="pnr-btn">
+                Check PNR Status on IRCTC ↗
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Ticket Statistics -->
+
+    <h2 class="section-title">🎫 Ticket Overview</h2>
+
+    <section class="stats-grid">
+
+        <div class="stat-card total">
+            <span class="stat-icon">👥</span>
+            <p>Total Passengers</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card confirmed">
+            <span class="stat-icon">✓</span>
+            <p>Confirmed</p>
+            <h2 id="confirmedCount">0</h2>
+        </div>
+
+        <div class="stat-card tatkal">
+            <span class="stat-icon">⚡</span>
+            <p>Tatkal Booked</p>
+            <h2 id="tatkalCount">0</h2>
+        </div>
+
+        <div class="stat-card waiting">
+            <span class="stat-icon">⏳</span>
+            <p>Waiting List</p>
+            <h2 id="waitingCount">0</h2>
+        </div>
+
+        <div class="stat-card cancelled">
+            <span class="stat-icon">✕</span>
+            <p>Cancelled</p>
+            <h2 id="cancelledCount">0</h2>
+        </div>
+
+        <div class="stat-card rac">
+            <span class="stat-icon">🎫</span>
+            <p>RAC</p>
+            <h2 id="racCount">0</h2>
+        </div>
+
+    </section>
+
+    <!-- Food Statistics -->
+
+    <h2 class="section-title">🍱 Food & Payment Overview</h2>
+
+    <section class="stats-grid food-stats">
+
+        <div class="stat-card confirmed">
+            <span class="stat-icon">🍱</span>
+            <p>Food Required</p>
+            <h2 id="foodRequiredCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-icon">🚫</span>
+            <p>Food Not Required</p>
+            <h2 id="foodNotRequiredCount">0</h2>
+        </div>
+
+        <div class="stat-card total">
+            <span class="stat-icon">💵</span>
+            <p>Total Food Amount</p>
+            <h2 id="totalFoodAmount">₹0</h2>
+        </div>
+
+        <div class="stat-card tatkal">
+            <span class="stat-icon">💰</span>
+            <p>Amount Received</p>
+            <h2 id="foodReceivedAmount">₹0</h2>
+        </div>
+
+        <div class="stat-card waiting">
+            <span class="stat-icon">⏳</span>
+            <p>Pending Amount</p>
+            <h2 id="foodPendingAmount">₹0</h2>
+        </div>
+
+    </section>
+
+    <!-- Auto Save Status -->
+
+    <div id="saveStatus" class="save-status" role="status">
+        Auto-save enabled
+    </div>
+
+    <!-- Passenger Management -->
+
+    <section class="passenger-section">
+
+        <div class="section-header">
+            <div>
+                <h2>Passenger Details</h2>
+                <p>Manage tickets, food orders and payments</p>
+            </div>
+
+            <input type="search"
+                   id="searchInput"
+                   aria-label="Search passengers"
+                   placeholder="🔍 Search name or PNR...">
+        </div>
+
+        <!-- Ticket Filters -->
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Passengers
+            </button>
+
+            <button class="filter-btn" data-filter="confirmed">
+                Confirmed
+            </button>
+
+            <button class="filter-btn" data-filter="tatkal">
+                Tatkal
+            </button>
+
+            <button class="filter-btn" data-filter="waiting">
+                Waiting List
+            </button>
+
+            <button class="filter-btn" data-filter="cancelled">
+                Cancelled
+            </button>
+
+            <button class="filter-btn" data-filter="rac">
+                RAC
+            </button>
+
+        </div>
+
+        <!-- Food Filters -->
+
+        <div class="filters food-filters">
+
+            <button class="food-filter-btn active" data-food-filter="all">
+                All Food Status
+            </button>
+
+            <button class="food-filter-btn" data-food-filter="required">
+                🍱 Food Required
+            </button>
+
+            <button class="food-filter-btn" data-food-filter="not-required">
+                No Food
+            </button>
+
+            <button class="food-filter-btn" data-food-filter="paid">
+                ✓ Amount Received
+            </button>
+
+            <button class="food-filter-btn" data-food-filter="pending">
+                ⏳ Payment Pending
+            </button>
+
+        </div>
+
+        <!-- Passenger Table -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>PassengerName</th>
+                        <th>Seat Number</th>
+                        <th>Age</th>
+                        <th>PNR Number</th>
+                        <th>Ticket Details</th>
+                        <th>Food Required</th>
+                        <th>Food Items</th>
+                        <th>Food Amount (₹)</th>
+                        <th>Amount Received</th>
+                    </tr>
+                </thead>
+
+                <tbody id="passengers">
+
+                    <tr>
+                        <td>1</td>
+                        <td>Salam</td>
+                        <td>WL/123</td>
+                        <td>39</td>
+                        <td>4248028583</td>
+                        <td><a href="./4248028583.pdf">Download</a></td>
+                    </tr>
+
+                    <tr class="tatkal-row">
+                        <td>2</td>
+                        <td>P SRINIVASARAO</td>
+                        <td>Booked (Tatkal)</td>
+                        <td>40</td>
+                        <td>4248028583</td>
+                        <td><a href="./4248028583.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>LAKSHMAN</td>
+                        <td>WL/40</td>
+                        <td>27</td>
+                        <td>4247886492</td>
+                        <td><a href="./4247886492.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>4</td>
+                        <td>DURGA PRASAD &#x21C4; E.Gopi</td>
+                        <td>WL/39</td>
+                        <td>25</td>
+                        <td>4247886492</td>
+                        <td><a href="./4247886492.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>5</td>
+                        <td>MATURAJU MADUSUD</td>
+                        <td>S10/1/LOWER</td>
+                        <td>53</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>6</td>
+                        <td>NEELAMSETTI VENK</td>
+                        <td>S10/2/MIDDLE</td>
+                        <td>21</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>7</td>
+                        <td>NELAMSETTI VENKA</td>
+                        <td>S10/4/LOWER</td>
+                        <td>47</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>8</td>
+                        <td>R Sai</td>
+                        <td>S10/3/UPPER</td>
+                        <td>25</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>9</td>
+                        <td>RAMA KOTESWA RAO</td>
+                        <td>S10/5/MIDDLE</td>
+                        <td>48</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td>NAGARAJU.K</td>
+                        <td>S10/6/UPPER</td>
+                        <td>32</td>
+                        <td>4660616302</td>
+                        <td><a href="./4660616302.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>11</td>
+                        <td>N Mani Kumar</td>
+                        <td>S5/67/UPPER</td>
+                        <td>33</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>12</td>
+                        <td>T Naga Raju</td>
+                        <td>S5/70/UPPER</td>
+                        <td>39</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>13</td>
+                        <td>T RAVI SANKAR</td>
+                        <td>S5/65/LOWER</td>
+                        <td>47</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>14</td>
+                        <td>T SIVAJI</td>
+                        <td>S5/68/LOWER</td>
+                        <td>24</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>15</td>
+                        <td>T SRIRAM MURTHY</td>
+                        <td>S5/66/MIDDLE</td>
+                        <td>44</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>16</td>
+                        <td>V VENKATESWARA RAO</td>
+                        <td>S5/69/MIDDLE</td>
+                        <td>50</td>
+                        <td>4955021683</td>
+                        <td><a href="./Bpptocngr.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>17</td>
+                        <td>A SURESH</td>
+                        <td>S7/45/MIDDLE</td>
+                        <td>43</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>18</td>
+                        <td>T VENKATARAO</td>
+                        <td>S7/46/UPPER</td>
+                        <td>42</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>19</td>
+                        <td>M SAMBASIVARAO</td>
+                        <td>S7/48/SIDE UPPER</td>
+                        <td>37</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td>A CHANDRA SEKHAR</td>
+                        <td>S7/64/SIDE UPPER</td>
+                        <td>43</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>21</td>
+                        <td>M Pradeep</td>
+                        <td>S7/72/SIDE UPPER</td>
+                        <td>20</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>22</td>
+                        <td>U GOPI</td>
+                        <td>S9/64/SIDE UPPER</td>
+                        <td>39</td>
+                        <td>4560079065</td>
+                        <td><a href="./Bpptocngr1.jpeg">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>23</td>
+                        <td>P SAMBASIVARAO</td>
+                        <td>RAC</td>
+                        <td>53</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>24</td>
+                        <td>P SRINIVASARAO</td>
+                        <td>RAC</td>
+                        <td>56</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>25</td>
+                        <td>P SAI TEJA</td>
+                        <td>RAC</td>
+                        <td>26</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>26</td>
+                        <td>G VENKATESWARA RAO</td>
+                        <td>RAC</td>
+                        <td>65</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>27</td>
+                        <td>T Rakesh &#128256; N RAVI</td>
+                        <td>RAC</td>
+                        <td>22</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                    <tr>
+                        <td>28</td>
+                        <td>N Venkatesh</td>
+                        <td>RAC</td>
+                        <td>12</td>
+                        <td>4955022636</td>
+                        <td><a href="./4955022636.pdf">Download</a></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div id="noResults" hidden>
+                No matching passengers found.
+            </div>
+
+        </div>
+
+        <div class="table-footer">
+            <span id="resultCount"></span>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>Train No. 07180, Bapatla &#8644; Chengannur, 12th December</p>
+        <p>Seat, WL and RAC status can change. Please check your PNR before travelling.</p>
+        <p>Have a safe journey!</p>
+        <p>&copy; 2026 Rsk sai. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
